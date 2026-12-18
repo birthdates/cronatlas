@@ -1,0 +1,38 @@
+{
+  "name": "cronatlas",
+  "version": "1.0.0",
+  "description": "Interactive cron expression analyzer, IANA DST hazard simulator, thundering-herd fleet auditor, schedule optimizer, and cross-platform converter.",
+  "type": "module",
+  "license": "GPL-3.0-only",
+  "bin": {
+    "cronatlas": "./dist-cli/cli/index.js"
+  },
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build && npm run build:cli",
+    "build:web": "vite build",
+    "build:cli": "tsc -p tsconfig.cli.json",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "previews": "node --experimental-strip-types scripts/generate-previews.ts",
+    "cli": "node dist-cli/cli/index.js"
+  },
+  "dependencies": {
+    "lucide-react": "^0.469.0",
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0"
+  },
+  "devDependencies": {
+    "@types/node": "^22.10.0",
+    "@types/react": "^19.0.0",
+    "@types/react-dom": "^19.0.0",
+    "@vitejs/plugin-react": "^4.3.4",
+    "typescript": "^5.7.2",
+    "vite": "^6.0.5",
+    "vitest": "^2.1.8"
+  },
+  "engines": {
+    "node": ">=20.0.0"
+  }
+}

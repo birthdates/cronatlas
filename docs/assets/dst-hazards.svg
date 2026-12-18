@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="230" viewBox="0 0 960 230">
+  <rect width="960" height="230" rx="14" fill="#0b0f17"/>
+  <rect x="1" y="1" width="958" height="228" rx="13" fill="none" stroke="#243047"/>
+  <text x="28" y="34" fill="#e6edf7" font-size="16" font-weight="700" font-family="Inter, -apple-system, sans-serif">CronAtlas DST Hazard Simulator — America/New_York (2026)</text>
+
+  <rect x="28" y="58" width="438" height="142" rx="10" fill="#151d2e" stroke="rgba(251,191,36,0.45)"/>
+  <text x="46" y="84" fill="#fbbf24" font-size="12" font-weight="700" font-family="JetBrains Mono, monospace">SKIPPED RUN  •  SPRING-FORWARD (+60m)</text>
+  <text x="46" y="108" fill="#e6edf7" font-size="13" font-family="JetBrains Mono, monospace">cron: 30 2 * * *   (2026-03-08 02:30)</text>
+  <line x1="46" y1="138" x2="446" y2="138" stroke="#334566" stroke-width="3"/>
+  <rect x="180" y="128" width="130" height="20" rx="4" fill="rgba(251,191,36,0.2)" stroke="#fbbf24" stroke-dasharray="4 3"/>
+  <text x="245" y="142" text-anchor="middle" fill="#fbbf24" font-size="10" font-family="JetBrains Mono, monospace">02:00-02:59 GAP</text>
+  <text x="46" y="176" fill="#93a4bd" font-size="11" font-family="Inter, sans-serif">Clock jumps 01:59 → 03:00; 02:30 never exists and is skipped.</text>
+
+  <rect x="494" y="58" width="438" height="142" rx="10" fill="#151d2e" stroke="rgba(251,113,133,0.45)"/>
+  <text x="512" y="84" fill="#fb7185" font-size="12" font-weight="700" font-family="JetBrains Mono, monospace">DUPLICATED RUN  •  FALL-BACK (-60m)</text>
+  <text x="512" y="108" fill="#e6edf7" font-size="13" font-family="JetBrains Mono, monospace">cron: 30 1 * * *   (2026-11-01 01:30)</text>
+  <line x1="512" y1="138" x2="912" y2="138" stroke="#334566" stroke-width="3"/>
+  <circle cx="655" cy="138" r="8" fill="#fb7185"/>
+  <text x="655" y="124" text-anchor="middle" fill="#fb7185" font-size="9.5" font-family="JetBrains Mono, monospace">05:30Z</text>
+  <circle cx="775" cy="138" r="8" fill="#fb7185"/>
+  <text x="775" y="124" text-anchor="middle" fill="#fb7185" font-size="9.5" font-family="JetBrains Mono, monospace">06:30Z</text>
+  <text x="512" y="176" fill="#93a4bd" font-size="11" font-family="Inter, sans-serif">01:30 occurs twice (EDT &amp; EST); job risks double execution.</text>
+</svg>

@@ -1,0 +1,32 @@
+# Production SaaS crontab with classic thundering-herd collisions and a DST hazard
+CRON_TZ=America/New_York
+
+# name=postgres-snapshot duration=8m weight=5
+0 2 * * * /opt/ops/pg-snapshot.sh --compress
+
+# name=billing-reconcile duration=6m weight=5
+30 2 * * * /opt/billing/reconcile-invoices.py
+
+# name=warehouse-etl-hourly duration=5m weight=4
+0 * * * * /opt/data/sync-warehouse.sh
+
+# name=search-index-refresh duration=3m weight=3
+*/15 * * * * /opt/search/reindex-delta.sh
+
+# name=edge-cache-warmer duration=2m weight=2
+*/10 * * * * /opt/cdn/warm-hot-keys.sh
+
+# name=metrics-rollup duration=2m weight=3
+*/5 * * * * /opt/obs/rollup-prom.sh
+
+# name=log-ship-and-prune duration=4m weight=2
+0 0 * * * /opt/ops/rotate-logs.sh
+
+# name=tls-cert-audit duration=4m weight=2
+0 2 * * * /opt/sec/check-certs.sh
+
+# name=fraud-batch-score duration=5m weight=4
+0 * * * * /opt/risk/score-events.py
+
+# name=digest-mailer duration=4m weight=2 pinned=true
+0 8 * * 1-5 /opt/comms/send-digest.js
